@@ -1,0 +1,7 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/orpc-azure-functions" },
+    { "path": "playground" }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@tomkiljo/orpc-azure-functions",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "oRPC server adapter for Azure Functions",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "import": "./dist/index.mjs",
+        "default": "./dist/index.mjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "unbuild",
+    "build:watch": "unbuild --watch",
+    "type:check": "tsc -b"
+  },
+  "dependencies": {
+    "@orpc/openapi": "^1.13.5",
+    "@orpc/server": "^1.13.5",
+    "@orpc/shared": "^1.13.5",
+    "@orpc/standard-server": "^1.13.5",
+    "@orpc/standard-server-fetch": "^1.13.5"
+  },
+  "devDependencies": {
+    "@azure/functions": "^4.0.0",
+    "@types/node": "^24.10.13",
+    "typescript": "^5.9.3",
+    "unbuild": "^3.5.0"
+  },
+  "peerDependencies": {
+    "@azure/functions": "^4.0.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@tomkiljo/orpc-azure-functions-playground",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b",
+    "watch": "tsc -b --watch",
+    "clean": "rimraf dist",
+    "prestart": "npm run clean && npm run build",
+    "start": "func start",
+    "test": "echo \"No tests yet...\""
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@orpc/openapi": "^1.13.5",
+    "@orpc/server": "^1.13.5",
+    "@orpc/shared": "^1.13.5",
+    "@orpc/zod": "^1.13.5",
+    "@tomkiljo/orpc-azure-functions": "*",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.13",
+    "rimraf": "^6.1.2",
+    "typescript": "^5.9.3"
+  },
+  "main": "dist/src/{index.js,functions/*.js}"
+}

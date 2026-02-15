@@ -1,0 +1,33 @@
+{
+  "name": "@tomkiljo/orpc-azure-functions-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "oRPC Azure Functions adapter and playground",
+  "workspaces": [
+    "packages/*",
+    "playground"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "build:packages": "npm run build --workspace=packages/**",
+    "build:playground": "npm run build --workspace=playground",
+    "clean": "npm run clean --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "type:check": "npm run type:check --workspace=packages/**",
+    "playground": "npm run build:packages && npm run start --workspace=playground"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "typescript-eslint": "^8.55.0",
+    "vitest": "^4.0.18"
+  }
+}
